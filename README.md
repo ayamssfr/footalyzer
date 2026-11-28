@@ -46,4 +46,11 @@ create a free API key and put it in the `FOOTBALL_DATA_TOKEN` environment variab
 |---|---|
 | `Controleur.py` | Controller: links the interface to the data and models |
 | `FootalyzerGUI.py` | Tkinter interface |
-|
+| `Championnat.py` | League data: import, standings, predictions |
+| `Match.py` | Match model |
+| `Probabilite.py` | Elo ratings and Poisson score prediction |
+| `Graphe.py` | Team result graphs (Graphviz) |
+
+## Team
+
+Built by a team of 4 students.
