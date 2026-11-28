@@ -1,41 +1,49 @@
 # ⚽ Footalyzer
 
-## 🎯 Contexte et objectif du projet :
+Desktop app to explore football results from **8 leagues** and predict match scores with a model
+combining **Elo ratings** and a **Poisson distribution**.
 
-Footalyzer est une application développée en Python dans le cadre d’un projet ISN. Elle permet d’analyser les résultats passés des matchs de football des cinq grands championnats européens (Ligue 1, Premier League, Bundesliga, Serie A et La Liga) à partir de fichiers json. L’objectif est également d’introduire un algorithme de prédiction simple pour estimer les résultats futurs. L'application propose une interface graphique intuitive et interactive conçue avec la bibliothèque Tkinter.
+Team project (4 students, one month), INSA Lyon integrated preparatory program.
 
-## 🛠️ Liste des fonctionnalités :
+## Features
 
-- 📂 Importation des données : lecture automatique des résultats depuis des fichiers json.
-- 📊 Calculs statistiques : classement automatique, performances à domicile/extérieur, nombre de buts marqués/encaissés.
-- 📈 Visualisation graphique : affichage de classements, affichage des résultats, création d'un graphe des performances par équipe.
-- 🤖 Algorithme prédictif : proposition d’un modèle de prédiction simplifié des résultats futurs.
+- 📂 **Data import**: match results loaded from JSON files, or downloaded from the
+  [football-data.org](https://www.football-data.org/) REST API with local JSON caching.
+- 📊 **Statistics**: automatic league table, home/away performance, goals scored and conceded.
+- 📈 **Visualisation**: league tables, results by matchday, and a graph of each team's wins, draws and losses.
+- 🤖 **Score prediction**: each team gets an Elo rating updated match after match (with home advantage);
+  the Elo gap then adjusts the expected goals of a Poisson model, which gives the most likely score.
+  The model is built on 3,500+ matches (Ligue 1, Premier League, La Liga, Bundesliga, Serie A, 2023 and 2024 seasons).
 
-## Tutoriel
+**Leagues:** Ligue 1 · Premier League · La Liga · Bundesliga · Serie A · Eredivisie · Primeira Liga · Brasileirão Série A
 
-- Sur la page d’accueil, sélectionnez un **championnat** et une **année**.  
-  Cliquez ensuite sur **"Résultats"** pour afficher les résultats, **"Classement"** pour consulter le classement, ou **"Graphe Équipe"** pour accéder au menu des graphes par équipe.
-- Dans la page **Résultats**, vous pouvez choisir la **journée** à l’aide du compteur, puis cliquer sur **"Afficher"** pour visualiser les résultats de cette journée.  
-  Le bouton **"Retour"** permet de revenir à la page d’accueil.
-- Dans la page **Classement**, vous pouvez consulter le **classement du championnat sélectionné**, accompagné de toutes les statistiques calculées par notre programme.  
-  Le bouton **"Retour"** permet également de revenir à l’accueil.
-- Dans la page **Graphe Équipe**, entrez le **nom d’une équipe** du championnat sélectionné, puis cliquez sur **"Générer"** pour afficher le graphe représentant les **victoires, matchs nuls et défaites** de l’équipe.
-- Si vous sélectionnez le championnat **"Match Amical"**, vous pourrez consulter les **résultats prédits par notre algorithme** pour **5 matchs** issus des **5 grands championnats européens**.  
-  Les fonctionnalités **Classement** et **Graphe Équipe** ne sont pas disponibles pour ce championnat.
-  
-📌 Footalyzer vise à offrir une expérience informative et agréable aux amateurs de football souhaitant explorer les données et tendances des championnats européens.
+## How to use
+
+1. On the home page, choose a league and a season.
+2. **Results**: pick a matchday with the counter, then click *Show*.
+3. **Standings**: full league table with all computed statistics.
+4. **Team graph**: enter a team name, then click *Generate* to see its wins, draws and losses.
+5. **Friendly match**: shows the scores predicted by the model for 5 matches from the top 5 European leagues
+   (standings and team graph are not available for this mode).
+
+The *Back* button returns to the home page.
 
 ## Installation
 
 ```bash
 pip install -r requirements.txt
-python "Code python/Controleur.py"   # à lancer depuis la racine du projet
+python "Code python/Controleur.py"   # run from the project root
 ```
 
-Le graphe par équipe utilise aussi [Graphviz](https://graphviz.org/download/), à installer sur la machine.
+The team graph also needs [Graphviz](https://graphviz.org/download/) installed on your machine.
 
-Les données des championnats déjà présentes dans `data/` sont lues directement. Pour en télécharger d'autres depuis l'API [football-data.org](https://www.football-data.org/), crée une clé gratuite et mets-la dans la variable d'environnement `FOOTBALL_DATA_TOKEN`.
+The league data already in `data/` is read directly. To download other seasons from football-data.org,
+create a free API key and put it in the `FOOTBALL_DATA_TOKEN` environment variable.
 
-## Équipe
+## Project structure
 
-Projet réalisé en équipe de 4 sur un mois (prépa intégrée, INSA Lyon), dont Aya Messafri.
+| File | Role |
+|---|---|
+| `Controleur.py` | Controller: links the interface to the data and models |
+| `FootalyzerGUI.py` | Tkinter interface |
+|
